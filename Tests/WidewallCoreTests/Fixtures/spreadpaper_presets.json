@@ -1,0 +1,53 @@
+[
+ {
+  "isDynamic": true,
+  "id": "89D54AB2-E8BD-444D-B00B-56131779E72B",
+  "imageFilename": "F48148A6-CF45-4E12-892A-1269030C1665_abstract-waves-3840x1080-26731.jpg",
+  "offsetX": 0,
+  "offsetY": 0,
+  "timeVariants": [
+   {
+    "offsetX": 0,
+    "offsetY": 0,
+    "scale": 1.1666666666666667,
+    "minute": 0,
+    "name": "",
+    "id": "D75F8BB7-86D6-415C-937F-565A72434DCC",
+    "isFlipped": false,
+    "previewScale": 0.08177455357142857,
+    "imageFilename": "F48148A6-CF45-4E12-892A-1269030C1665_abstract-waves-3840x1080-26731.jpg",
+    "hour": 12
+   },
+   {
+    "offsetX": 0,
+    "offsetY": 0,
+    "scale": 1.1666666666666667,
+    "minute": 0,
+    "name": "",
+    "id": "979129EF-B8CD-429E-85FC-A3013053637C",
+    "isFlipped": false,
+    "previewScale": 0.08177455357142857,
+    "imageFilename": "EC04D64F-6BF3-45CB-A6B4-F753C91FE4E2_brown-abstract-3840x1080-26733.jpg",
+    "hour": 19
+   }
+  ],
+  "name": "Untitled",
+  "isAppearanceBased": false,
+  "isFlipped": false,
+  "previewScale": 0.08177455357142857,
+  "scale": 1.1666666666666667
+ },
+ {
+  "isDynamic": false,
+  "id": "7D291F44-19AA-4F60-8D79-B351AEC86EE9",
+  "imageFilename": "10CDCFC3-C3E7-42F5-A038-79A22205C70A_porsche-911-turbo-s-3840x1080-26576.jpg",
+  "offsetX": 0,
+  "offsetY": 7.359709821428574,
+  "timeVariants": [],
+  "name": "Untitled",
+  "isAppearanceBased": false,
+  "isFlipped": false,
+  "previewScale": 0.08177455357142857,
+  "scale": 1.1666666666666667
+ }
+]

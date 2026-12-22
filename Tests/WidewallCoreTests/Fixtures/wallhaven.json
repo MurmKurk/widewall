@@ -1,0 +1,102 @@
+{
+ "data": [
+  {
+   "id": "qzvw3r",
+   "url": "https://wallhaven.cc/w/qzvw3r",
+   "short_url": "https://whvn.cc/qzvw3r",
+   "views": 33674,
+   "favorites": 666,
+   "source": "https://www.weibo.com/1804342520/O1NjQAxwy",
+   "purity": "sfw",
+   "category": "general",
+   "dimension_x": 10240,
+   "dimension_y": 2880,
+   "resolution": "10240x2880",
+   "ratio": "3.56",
+   "file_size": 13604054,
+   "file_type": "image/jpeg",
+   "created_at": "2024-03-08 08:11:12",
+   "colors": [
+    "#424153",
+    "#000000",
+    "#999999",
+    "#663399",
+    "#cccccc"
+   ],
+   "path": "https://w.wallhaven.cc/full/qz/wallhaven-qzvw3r.jpg",
+   "thumbs": {
+    "large": "https://th.wallhaven.cc/lg/qz/qzvw3r.jpg",
+    "original": "https://th.wallhaven.cc/orig/qz/qzvw3r.jpg",
+    "small": "https://th.wallhaven.cc/small/qz/qzvw3r.jpg"
+   }
+  },
+  {
+   "id": "wer7qx",
+   "url": "https://wallhaven.cc/w/wer7qx",
+   "short_url": "https://whvn.cc/wer7qx",
+   "views": 34792,
+   "favorites": 430,
+   "source": "https://www.artstation.com/artwork/n0q2Wr",
+   "purity": "sfw",
+   "category": "general",
+   "dimension_x": 10240,
+   "dimension_y": 2880,
+   "resolution": "10240x2880",
+   "ratio": "3.56",
+   "file_size": 13139131,
+   "file_type": "image/jpeg",
+   "created_at": "2024-04-06 21:20:24",
+   "colors": [
+    "#333399",
+    "#424153",
+    "#999999",
+    "#663399",
+    "#000000"
+   ],
+   "path": "https://w.wallhaven.cc/full/we/wallhaven-wer7qx.jpg",
+   "thumbs": {
+    "large": "https://th.wallhaven.cc/lg/we/wer7qx.jpg",
+    "original": "https://th.wallhaven.cc/orig/we/wer7qx.jpg",
+    "small": "https://th.wallhaven.cc/small/we/wer7qx.jpg"
+   }
+  },
+  {
+   "id": "pk8qme",
+   "url": "https://wallhaven.cc/w/pk8qme",
+   "short_url": "https://whvn.cc/pk8qme",
+   "views": 46753,
+   "favorites": 272,
+   "source": "",
+   "purity": "sfw",
+   "category": "general",
+   "dimension_x": 7680,
+   "dimension_y": 2160,
+   "resolution": "7680x2160",
+   "ratio": "3.56",
+   "file_size": 3819500,
+   "file_type": "image/png",
+   "created_at": "2021-02-01 02:49:45",
+   "colors": [
+    "#000000",
+    "#424153",
+    "#999999",
+    "#cccccc",
+    "#996633"
+   ],
+   "path": "https://w.wallhaven.cc/full/pk/wallhaven-pk8qme.png",
+   "thumbs": {
+    "large": "https://th.wallhaven.cc/lg/pk/pk8qme.jpg",
+    "original": "https://th.wallhaven.cc/orig/pk/pk8qme.jpg",
+    "small": "https://th.wallhaven.cc/small/pk/pk8qme.jpg"
+   }
+  }
+ ],
+ "meta": {
+  "current_page": 1,
+  "last_page": 4,
+  "per_page": 24,
+  "total": 85,
+  "query": null,
+  "seed": null
+ }
+}
