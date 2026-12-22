@@ -10,6 +10,8 @@ APP=build/Widewall.app
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN/Widewall" "$APP/Contents/MacOS/Widewall"
+# Without this the app holds the full path of the folder it was built in, and so the user name of whoever built it.
+strip -S "$APP/Contents/MacOS/Widewall"
 # App icon: Assets/AppIcon.png (1024 x 1024) becomes AppIcon.icns when it exists.
 ICON_KEY=""
 if [ -f Assets/AppIcon.png ]; then
@@ -24,6 +26,8 @@ fi
 # Hanken Grotesk (SIL Open Font License) for names and headlines; macOS loads everything in Resources/Fonts.
 mkdir -p "$APP/Contents/Resources/Fonts"
 cp Assets/Fonts/HankenGrotesk-Variable.ttf Assets/Fonts/OFL.txt "$APP/Contents/Resources/Fonts/"
+# The licenses ask for their text in every copy.
+cp LICENSE THIRD-PARTY-NOTICES.md "$APP/Contents/Resources/"
 cat > "$APP/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

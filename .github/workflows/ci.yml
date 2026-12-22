@@ -6,17 +6,16 @@ on:
 
 jobs:
   build:
-    # macOS 26 runner. If GitHub does not offer it yet, use the newest macOS runner with Xcode 26.
     runs-on: macos-26
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Test
         run: swift test
       - name: Build the universal app
         run: ./build.sh --no-install
       - name: Zip
         run: ditto -c -k --keepParent build/Widewall.app Widewall.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: Widewall
           path: Widewall.zip

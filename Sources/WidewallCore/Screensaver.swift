@@ -33,6 +33,15 @@ public struct ScreensaverSettings: Codable, Equatable, Sendable {
     public static let secondChoices = [10, 30, 60, 300]
 }
 
+/// Copies the screen saver out of the app. In a downloaded app every file is marked as coming from the internet, and macOS holds back
+/// a screen saver with that mark, although the person has already approved the app it is part of.
+public func copyApprovedSaver(_ source: URL, to target: URL) throws {
+    let fm = FileManager.default
+    try fm.copyItem(at: source, to: target)
+    let inside = fm.enumerator(at: target, includingPropertiesForKeys: nil)?.allObjects as? [URL] ?? []
+    for file in [target] + inside { removexattr(file.path, "com.apple.quarantine", XATTR_NOFOLLOW) }
+}
+
 /// The order during the screen saver: the current wallpaper first, then the rest of the rotation.
 public func saverPlaylist(pool: [UUID], current: UUID?) -> [UUID] {
     guard let c = current, let i = pool.firstIndex(of: c) else { return pool }

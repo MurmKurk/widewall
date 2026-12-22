@@ -36,7 +36,7 @@ enum SaverInstaller {
         if fm.fileExists(atPath: installed.path), version(of: installed) == version(of: bundled) { return }
         try fm.createDirectory(at: installed.deletingLastPathComponent(), withIntermediateDirectories: true)
         if fm.fileExists(atPath: installed.path) { try fm.trashItem(at: installed, resultingItemURL: nil) }
-        try fm.copyItem(at: bundled, to: installed)
+        try copyApprovedSaver(bundled, to: installed)
         // An old version that is already loaded would stay in memory, and without a restart of WallpaperAgent the screen stays black.
         if NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.ScreenSaver.Engine").isEmpty {
             run("/usr/bin/killall", "legacyScreenSaver")

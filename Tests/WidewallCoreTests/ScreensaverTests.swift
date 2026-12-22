@@ -3,7 +3,7 @@ import CoreGraphics
 import Testing
 @testable import WidewallCore
 
-// MARK: - Instellingen
+// MARK: - Settings
 
 @Test func screensaverSettingsDefaultWhenMissing() throws {
     let s = try JSONDecoder().decode(Settings.self, from: Data(#"{"gapMM": 18}"#.utf8))
@@ -172,4 +172,22 @@ private let t0 = Date(timeIntervalSince1970: 1_000_000)
 @Test func slideStopsAfterThreeHours() {
     // Display long off: no more rendering a 4K picture every few seconds.
     #expect(saverSlide(start: t0, now: t0.addingTimeInterval(3 * 3600 + 15), seconds: 10, count: 4) == nil)
+}
+
+// MARK: - Installing
+
+@Test func theSaverOutOfADownloadedAppIsNotHeldBack() throws {
+    let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    defer { try? FileManager.default.removeItem(at: dir) }
+    let parts = ["", "Contents", "Contents/MacOS", "Contents/MacOS/Widewall"], code = parts[3]
+    let bundled = dir.appendingPathComponent("Bundled.saver"), installed = dir.appendingPathComponent("Installed.saver")
+    try FileManager.default.createDirectory(at: bundled.appendingPathComponent(parts[2]), withIntermediateDirectories: true)
+    try Data("code".utf8).write(to: bundled.appendingPathComponent(code))
+    let flag = Array("0083;00000000;Safari;".utf8)
+    for p in parts { #expect(setxattr(bundled.appendingPathComponent(p).path, "com.apple.quarantine", flag, flag.count, 0, 0) == 0) }
+
+    try copyApprovedSaver(bundled, to: installed)
+
+    for p in parts { #expect(getxattr(installed.appendingPathComponent(p).path, "com.apple.quarantine", nil, 0, 0, 0) == -1, "\(p)") }
+    #expect(try Data(contentsOf: installed.appendingPathComponent(code)) == Data("code".utf8))
 }

@@ -34,13 +34,13 @@ A menu bar app for macOS. No account, no analytics. It goes online for one thing
 
 ## Requirements
 
-macOS 26 (Tahoe) or later. The app is built for Apple Silicon and Intel. It was developed and tested on Apple Silicon only; the Intel build compiles but has not been run.
+macOS 26 (Tahoe) or later. The app is built for Apple Silicon and Intel. It was developed and tested on Apple Silicon with macOS 27. On macOS 26 only the automated tests have run, and the Intel build compiles but has not been run.
 
 ## Install
 
 ### From a release
 
-1. Download `Widewall.zip` from the Releases page and unzip it.
+1. Download `Widewall.zip` from the [Releases page](https://github.com/MurmKurk/widewall/releases/latest) and unzip it.
 2. Drag Widewall to Applications and open it.
 3. macOS will refuse the first start, because the app is not signed with a paid Apple developer account. Open **System Settings > Privacy & Security**, scroll down, and click **Open Anyway** next to Widewall. You only do this once.
 
