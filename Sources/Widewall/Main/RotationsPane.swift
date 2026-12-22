@@ -117,7 +117,7 @@ private struct RotationSection: View {
         HStack(spacing: 8) {
             Image(systemName: dark ? "moon.fill" : "sun.max.fill").font(.system(size: 13, weight: .bold))
             if titled { Text(title).font(Theme.strong) }
-            Toggle("\(title) rotation", isOn: Binding(get: { rotation != nil }, set: turn)).toggleStyle(InkSwitch(bare: true)).padding(.leading, 4)
+            Toggle("\(title) rotation", isOn: Binding(get: { rotation != nil }, set: { turn($0) })).toggleStyle(InkSwitch(bare: true)).padding(.leading, 4)
             Spacer(minLength: 0)
             if let r = rotation { nameMenu(r); every(r); order(r) }
         }

@@ -224,7 +224,7 @@ private struct Saver: View {
             preview(on)
             Row(title: "Use Widewall as screen saver", text: on && !selected ? "macOS is using another screen saver now." : "It opens with exactly what stands on your displays.", first: true) {
                 if on, !selected { Button("Use Widewall") { turn(true) }.buttonStyle(FlatButton()) }
-                Switch(title: "Use Widewall as screen saver", on: Binding(get: { on }, set: turn))
+                Switch(title: "Use Widewall as screen saver", on: Binding(get: { on }, set: { turn($0) }))
             }
             .padding(.top, 8)
             Group {
