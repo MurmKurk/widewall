@@ -29,12 +29,16 @@ public func overruled(_ latest: DesktopStore.Choice?, since: Date, ours: (String
     return !(latest.file.map(ours) ?? false)
 }
 
+/// The name of the picture made for a display. A slash in the name of a display becomes a colon, the way the Finder does it.
+public func renderName(_ display: String, _ stamp: Int) -> String { display.replacingOccurrences(of: "/", with: ":") + "-\(stamp).png" }
+
 /// When each display last got a render, out of the names "<display>-<milliseconds>.png".
 public func setTimes(renders names: [String]) -> [String: Date] {
     var out: [String: Date] = [:]
     for name in names {
         guard let m = name.wholeMatch(of: /(.+)-(\d{13})\.png/), let ms = Double(m.2) else { continue }
-        out[String(m.1)] = max(out[String(m.1)] ?? .distantPast, Date(timeIntervalSince1970: ms / 1000))
+        let display = m.1.replacingOccurrences(of: ":", with: "/")
+        out[display] = max(out[display] ?? .distantPast, Date(timeIntervalSince1970: ms / 1000))
     }
     return out
 }

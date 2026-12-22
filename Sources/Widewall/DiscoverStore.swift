@@ -131,14 +131,17 @@ final class DiscoverStore {
         let search = WallhavenQuery(wide: wide, atleast: sharp ? neededPixels(model.layout, mode: wide ? .spread : .normal) : nil, q: q.isEmpty ? nil : q,
                                     categories: anime ? "010" : "100", sorting: sort.query.sorting, topRange: sort.query.topRange, page: page)
         let r = try Wallhaven.decode(try await load(search.url))
-        return (r.items.map(DiscoverItem.init), r.total, max(1, (r.total + 23) / 24))
+        return (fromTheWeb(r.items.map(DiscoverItem.init)), r.total, max(1, (r.total + 23) / 24))
     }
 
     private func fetchPixels() async throws -> [DiscoverItem] {
         let q = query.trimmingCharacters(in: .whitespaces)
-        return Pixels512.parse(html: String(decoding: try await load(Pixels512.page), as: UTF8.self)).map(DiscoverItem.init)
+        return fromTheWeb(Pixels512.parse(html: String(decoding: try await load(Pixels512.page), as: UTF8.self)).map(DiscoverItem.init))
             .filter { q.isEmpty || $0.name.localizedCaseInsensitiveContains(q) }
     }
+
+    /// A test folder answers with files of its own.
+    private func fromTheWeb(_ items: [DiscoverItem]) -> [DiscoverItem] { items.filter { model.isSandbox || isFromTheWeb($0.files + [$0.thumb]) } }
 
     private func load(_ url: URL) async throws -> Data {
         // A test folder never goes online: its own "web" folder answers, and without one it is offline.

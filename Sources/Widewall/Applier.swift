@@ -94,7 +94,7 @@ final class Applier {
                         return (id, URL(fileURLWithPath: path))
                     case .render(let source, let crop, let outputPx):
                         try FileManager.default.createDirectory(at: renders, withIntermediateDirectories: true)
-                        let out = renders.appendingPathComponent("\(id)-\(stamp).png")
+                        let out = renders.appendingPathComponent(renderName(id, stamp))
                         try Renderer.render(source: URL(fileURLWithPath: source), crop: crop, outputPx: outputPx, to: out)
                         return (id, out)
                     }

@@ -32,6 +32,11 @@ public enum DiscoverSort: String, CaseIterable, Identifiable, Sendable {
 }
 
 /// The file name in the Discovered folder: the name from the download URL, without its query.
+/// The website chooses it, and `%2F` in it becomes a real slash. Only the last piece counts, without dots in front, so it never leaves the folder.
 public func discoveredFileName(_ url: URL) -> String {
-    url.lastPathComponent
+    let name = url.lastPathComponent.split(separator: "/").last?.drop { $0 == "." } ?? ""
+    return name.isEmpty ? "wallpaper" : String(name)
 }
+
+/// The website chooses the addresses too: `file:` would read this Mac.
+public func isFromTheWeb(_ urls: [URL]) -> Bool { urls.allSatisfy { $0.scheme?.lowercased() == "https" } }

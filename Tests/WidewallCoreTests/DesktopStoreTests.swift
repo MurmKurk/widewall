@@ -68,3 +68,11 @@ private func store(_ spaces: [[String: [String: Any]]], global: [String: [String
     #expect(setTimes(renders: names) == ["LG ULTRAFINE-3840x2160": Date(timeIntervalSince1970: 1_797_716_272.866),
                                          "DELL-1920x1080#2": Date(timeIntervalSince1970: 1_797_716_272.5)])
 }
+
+/// A TV on AirPlay can be called "Living/Kitchen". In a file name that slash would be a folder that is not there, and no display got its wallpaper.
+@Test func aSlashInTheNameOfADisplayIsNoFolder() {
+    let name = renderName("TV Living/Kitchen-3840x2160", 1_797_716_272_866)
+    #expect(!name.contains("/"))
+    #expect(setTimes(renders: [name]).keys.first == "TV Living/Kitchen-3840x2160")
+    #expect(renderName("LG ULTRAFINE-3840x2160", 1_797_716_272_866) == "LG ULTRAFINE-3840x2160-1797716272866.png")
+}
