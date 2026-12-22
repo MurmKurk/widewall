@@ -107,11 +107,11 @@ struct FirstRun: View {
         var id: String { switch self { case .mine(let w): w.id.uuidString; case .web(let i): i.id } }
     }
 
-    /// Your own pictures first, the wide ones in front. With none: Apple's on this Mac, then what others like best.
+    /// Your own pictures first, the wide ones in front. With none: Apple's on this Mac, then what others like best. Five fit in the smallest window.
     private var starters: [Starter] {
         func wide(_ w: Wallpaper) -> CGFloat { w.primaryFile.flatMap { model.sizes[$0] }.map { $0.width / max($0.height, 1) } ?? 0 }
         let mine = model.library.filter { !$0.never }.sorted { wide($0) > wide($1) }, apple = model.appleItems.compactMap(Wallpaper.apple)
-        return Array((mine.map(Starter.mine) + model.discover.items.map(Starter.web) + apple.map(Starter.mine)).prefix(6))
+        return Array((mine.map(Starter.mine) + model.discover.items.map(Starter.web) + apple.map(Starter.mine)).prefix(5))
     }
 
     private func look(_ s: Starter) {
