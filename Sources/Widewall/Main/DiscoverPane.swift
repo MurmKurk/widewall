@@ -53,7 +53,7 @@ struct DiscoverPane: View {
             Empty(symbol: "wifi.slash", title: "You’re offline", text: "Searching needs the internet. Everything in your library still works.") {
                 Button("Open Library") { model.tab = .library }.buttonStyle(FlatButton())
             }
-        } else if store.items.isEmpty, !store.loading, store.loaded != nil {
+        } else if store.items.isEmpty, !store.loading, store.loaded != nil || store.problem != nil {
             Text(store.problem ?? "Nothing matches. Try one broader word, like “mountain”, or turn off a filter.")
                 .foregroundStyle(Theme.ink2).frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {

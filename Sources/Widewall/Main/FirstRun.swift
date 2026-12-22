@@ -55,7 +55,7 @@ struct FirstRun: View {
         switch step {
         case 1: return n == 1 ? "This is your display, at its real size. Connect another one and it shows up here."
             : "Widewall found your \(n) displays. Put them where they really stand, or let one photo do it."
-        case 2: return "This is your own desk, to scale. Pick a wallpaper and see it run across every display."
+        case 2: return "This is your own desk, to scale. Pick a wallpaper and see it \(n == 1 ? "in place before you set it" : "run across every display")."
         default: return "\(n) \(n == 1 ? "display" : "displays"), \(model.stage.wallpaper?.name ?? "your wallpaper") across \(n == 1 ? "it" : "all of them")."
         }
     }

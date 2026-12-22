@@ -82,8 +82,8 @@ final class DiscoverStore {
     func reload() async {
         token += 1
         let t = token, asked = filters
-        page = 1; lastPage = 1; problem = nil; offline = false; loading = true
-        defer { if t == token { loading = false; loaded = offline ? nil : asked } }
+        page = 1; lastPage = 1; problem = nil; offline = false; loading = true; loaded = nil
+        defer { if t == token { loading = false } }
         do {
             var found: [DiscoverItem] = []
             var count = 0
@@ -93,16 +93,19 @@ final class DiscoverStore {
             }
             // 512 Pixels only tells how large a picture is once you have it, so the size filters leave it out.
             if source == .pixels || (source == .all && !wide) {
-                let extra = try await fetchPixels()
+                let extra: [DiscoverItem]
+                // With both sites on, wallhaven still counts when 512 Pixels is down.
+                do { extra = try await fetchPixels() } catch where source == .all && !Task.isCancelled { extra = [] }
                 count += extra.count
                 if source == .pixels { found = extra } else {
                     for (i, item) in extra.enumerated() { found.insert(item, at: min(found.count, i * 5 + 2)) }
                 }
             }
             guard t == token else { return }
-            items = found.filter { !model.settings.hiddenResults.contains($0.id) }; total = count
+            items = found.filter { !model.settings.hiddenResults.contains($0.id) }; total = count; loaded = asked
         } catch {
-            guard t == token else { return }
+            // Another tab or the next letter stopped this search: that is no problem, and coming back searches again.
+            guard t == token, !Task.isCancelled else { return }
             items = []; total = nil
             offline = [.notConnectedToInternet, .networkConnectionLost, .dataNotAllowed, .cannotFindHost].contains((error as? URLError)?.code)
             problem = message(for: error)
@@ -140,8 +143,12 @@ final class DiscoverStore {
             .filter { q.isEmpty || $0.name.localizedCaseInsensitiveContains(q) }
     }
 
-    /// A test folder answers with files of its own.
-    private func fromTheWeb(_ items: [DiscoverItem]) -> [DiscoverItem] { items.filter { model.isSandbox || isFromTheWeb($0.files + [$0.thumb]) } }
+    /// The results that may be used. In a test folder their pictures come from its own "web" folder as well.
+    private func fromTheWeb(_ items: [DiscoverItem]) -> [DiscoverItem] {
+        guard model.isSandbox else { return items.filter { isFromTheWeb($0.files + [$0.thumb]) } }
+        let own = { [web = model.paths.support.appendingPathComponent("web")] (u: URL) in u.isFileURL ? u : web.appendingPathComponent(u.lastPathComponent) }
+        return items.map { var i = $0; i.thumb = own(i.thumb); i.files = i.files.map(own); return i }
+    }
 
     private func load(_ url: URL) async throws -> Data {
         // A test folder never goes online: its own "web" folder answers, and without one it is offline.
