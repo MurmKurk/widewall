@@ -7,7 +7,7 @@
 
 Wallpapers for people with more than one display. One picture can run across all of your displays, lined up the way they actually stand on your desk, sized in millimetres, so a mountain does not change height when it crosses a bezel.
 
-A menu bar app for macOS. No account, no analytics, no network traffic except Discover when you open it.
+A menu bar app for macOS. No account, no analytics. It goes online for one thing only: wallpapers from wallhaven.cc and 512pixels.net, when you open Discover, or on the first start when you have none of your own yet.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="Assets/readme/sweep-still.webp">
